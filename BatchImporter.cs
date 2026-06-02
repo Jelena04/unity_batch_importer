@@ -4,28 +4,34 @@ using UnityEngine.UIElements;
 
 public class BatchImporter : EditorWindow
 {
-    [SerializeField]
-    private VisualTreeAsset m_VisualTreeAsset = default;
+    private VisualElement root;
+    private BatchImporterLogic logic = new BatchImporterLogic();
 
     [MenuItem("Window/UI Toolkit/Batch Importer")]
-    public static void ShowExample()
+    public static void ShowImporter()
     {
         BatchImporter wnd = GetWindow<BatchImporter>();
-        wnd.titleContent = new GUIContent("BatchImporter");
+        wnd.titleContent = new GUIContent("Batch Importer");
     }
 
     public void CreateGUI()
     {
-        // Each editor window contains a root VisualElement object
-        VisualElement root = rootVisualElement;
+        root = rootVisualElement;
 
-        // VisualElements objects can contain other VisualElement following a tree hierarchy.
-        VisualElement label = new Label("Hello World! From C#");
-        root.Add(label);
+        var visualTree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/Editor/BatchImporterUI.uxml");
+        visualTree.CloneTree(root);
 
-        // Instantiate UXML
-        VisualElement labelFromUXML = m_VisualTreeAsset.Instantiate();
-        root.Add(labelFromUXML);
-        // another test comment!
+        var browseButton = root.Q<Button>("browse-button");
+        browseButton.clicked += OnBrowseClicked;
+    }
+
+    private void OnBrowseClicked()
+    {
+        string path = EditorUtility.OpenFilePanel("Select Config File", "", "yaml");
+        if (!string.IsNullOrEmpty(path))
+        {
+            var field = root.Q<TextField>("config-path-field");
+            field.value = path;
+        }
     }
 }
