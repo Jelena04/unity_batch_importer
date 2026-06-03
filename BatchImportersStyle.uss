@@ -23,27 +23,45 @@ Button:hover {
     background-color: #bbbbbb;
 }
 
+#config-path-field {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;          
+}
+
+/* Reduce label width */
+#config-path-field > .unity-base-field__label {
+    min-width: 70px;
+    width: 70px;
+    margin-right: 4px;
+}
+
+/* Allow text input to shrink properly */
+#config-path-field > .unity-base-field__input {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
 #browse-button {
     background-color: #8998c7;
     border-color: #727ea6;
     color: black;
+    flex-shrink: 0;
 }
 
 #browse-button:hover {
     background-color: #727ea6;
 }
 
-#select-files-button {
+#import-button {
     background-color: #8998c7;
     border-color: #727ea6;
     color: black;
     margin-top: 8px;
 }
 
-#select-files-button:hover {
+#import-button:hover {
     background-color: #727ea6;
 }
 
-#config-path-field {
-    flex-grow: 1;
-}

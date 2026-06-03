@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72f6d58ba3955fc479d31e12beac3384, type: 3}
+  m_Name: BatchImporterState
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::BatchImporterState
+  configPath: C:/Users/jelen/Documents/Howest - DAE/second_year_part_2/portfolio/exam_project/C_BatchImporter/my_config.yaml
+  importBasePath: 
+  suffixKeys:
+  - _BC
+  - _M
+  - _N
+  - _R
+  - _RMA
+  suffixModes:
+  - Color
+  - Greyscale
+  - Normal
+  - Greyscale
+  - ChannelPacked

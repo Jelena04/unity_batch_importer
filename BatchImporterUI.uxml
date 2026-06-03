@@ -10,5 +10,5 @@
 
     <ui:VisualElement name="suffix-container" />
 
-    <ui:Button name="select-files-button" text="Select Files" />
+    <ui:Button name="import-button" text="Import files" />
 </ui:UXML>
